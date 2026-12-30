@@ -2,9 +2,9 @@
 
 Turtle Soup（水平思考クイズ）向けの MCP サーバーです。
 
-このパッケージは Turtle Noir バックエンド API の薄い MCP ラッパーで、現在は `stdio` トランスポートで動作します。
+このパッケージは Turtle Noir バックエンド API の薄い MCP ラッパー（`stdio` トランスポート）です。加えて、インストール不要のリモート Streamable HTTP エンドポイント（`https://turtlenoir.com/mcp`）も提供しています。
 
-[ホームページ](https://turtlenoir.com/) | [English README](./README.md) | [中文文档](./README.zh-CN.md)
+[ホームページ](https://turtlenoir.com/) | [ウミガメのスープ良問30選](https://turtlenoir.com/ja/blog/lateral-thinking-puzzles-with-answers) | [English README](./README.md) | [中文文档](./README.zh-CN.md)
 
 ## 主な機能
 
@@ -16,20 +16,35 @@ Turtle Soup（水平思考クイズ）向けの MCP サーバーです。
 
 ## トランスポート
 
-- 対応：`stdio`
-- このパッケージには SSE/HTTP MCP トランスポートは含まれません
+- **リモート Streamable HTTP（推奨・インストール不要）**：`https://turtlenoir.com/mcp`
+- **ローカル `stdio`（npm パッケージ）**：`npx -y mcp-turtle-noir`
 
 ## 動作要件
 
-- Node.js 18+
+- リモート Streamable HTTP：Streamable HTTP 対応の MCP クライアント（Claude Connectors、Cursor など）。ローカル Node.js 不要
+- ローカル `stdio`：Node.js 18+
 
 ## インストールと実行
+
+### 方法 A：リモート Streamable HTTP（インストール不要）
+
+```json
+{
+  "mcpServers": {
+    "turtle-noir": {
+      "url": "https://turtlenoir.com/mcp"
+    }
+  }
+}
+```
+
+### 方法 B：ローカル `stdio`（`npx`）
 
 ```bash
 npx -y mcp-turtle-noir
 ```
 
-## MCP クライアント設定
+## MCP クライアント設定（ローカル `stdio`）
 
 ```json
 {
@@ -174,4 +189,5 @@ MIT（`LICENSE` を参照）。
 ## リンク
 
 - 公式サイト：[Turtle Noir](https://turtlenoir.com/)
+- 問題集ガイド：[ウミガメのスープ良問30選【答え付き】](https://turtlenoir.com/ja/blog/lateral-thinking-puzzles-with-answers)
 - 中国語版ミラー：[出前一汤](https://haiguitang.net/)

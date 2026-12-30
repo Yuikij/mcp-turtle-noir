@@ -2,9 +2,9 @@
 
 MCP server for Turtle Soup (lateral thinking puzzles).
 
-This package is a thin MCP layer over Turtle Noir backend APIs and is designed for `stdio` transport.
+This package provides a thin MCP layer over Turtle Noir backend APIs (`stdio` transport), alongside the hosted Remote Streamable HTTP endpoint at `https://turtlenoir.com/mcp`.
 
-[Homepage](https://turtlenoir.com/) | [中文文档](./README.zh-CN.md) | [日本語](./README.ja-JP.md)
+[Homepage](https://turtlenoir.com/) | [50 Lateral Thinking Puzzles Guide](https://turtlenoir.com/blog/lateral-thinking-puzzles-with-answers) | [中文文档](./README.zh-CN.md) | [日本語](./README.ja-JP.md)
 
 ## Features
 
@@ -16,20 +16,35 @@ This package is a thin MCP layer over Turtle Noir backend APIs and is designed f
 
 ## Transport
 
-- Supported: `stdio`
-- Not included in this package: SSE/HTTP MCP transport
+- **Remote Streamable HTTP (recommended, no install required)**: `https://turtlenoir.com/mcp`
+- **Local `stdio` (npm package)**: `npx -y mcp-turtle-noir`
 
 ## Requirements
 
-- Node.js 18+
+- Remote Streamable HTTP: Any MCP client supporting Streamable HTTP (Claude Connectors, Cursor, etc.) — no local Node.js required
+- Local `stdio`: Node.js 18+
 
 ## Install and Run
+
+### Option A: Remote Streamable HTTP (No Install Required)
+
+```json
+{
+  "mcpServers": {
+    "turtle-noir": {
+      "url": "https://turtlenoir.com/mcp"
+    }
+  }
+}
+```
+
+### Option B: Local `stdio` via `npx`
 
 ```bash
 npx -y mcp-turtle-noir
 ```
 
-## MCP Client Config
+## MCP Client Config (Local `stdio`)
 
 ```json
 {
@@ -178,4 +193,5 @@ MIT. See `LICENSE`.
 ## Acknowledgements
 
 - Official Website: [Turtle Noir](https://turtlenoir.com/)
+- Puzzle Guide: [50 Lateral Thinking Puzzles with Answers & Hints](https://turtlenoir.com/blog/lateral-thinking-puzzles-with-answers)
 - Chinese Mirror: [出前一汤](https://haiguitang.net/)

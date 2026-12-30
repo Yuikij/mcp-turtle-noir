@@ -1,12 +1,26 @@
 # Quick Start
 
-## 1. Run from npm
+## Option A: Remote Streamable HTTP (Recommended, No Install Required)
+
+```json
+{
+  "mcpServers": {
+    "turtle-noir": {
+      "url": "https://turtlenoir.com/mcp"
+    }
+  }
+}
+```
+
+## Option B: Run Locally via `npx` (`stdio`)
+
+### 1. Run from npm
 
 ```bash
 npx -y mcp-turtle-noir
 ```
 
-## 2. Add MCP config
+### 2. Add MCP config
 
 ```json
 {
@@ -22,7 +36,7 @@ npx -y mcp-turtle-noir
 }
 ```
 
-## 3. Optional env settings
+### 3. Optional env settings
 
 ```json
 {

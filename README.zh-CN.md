@@ -2,9 +2,9 @@
 
 Turtle Soup（海龟汤）MCP 服务端。
 
-这个包是 Turtle Noir 后端 API 的一层轻量 MCP 封装，当前采用 `stdio` 传输。
+这个包是 Turtle Noir 后端 API 的一层轻量 MCP 封装（`stdio` 传输），同时主站已提供免安装的远程 Streamable HTTP 端点：`https://turtlenoir.com/mcp`。
 
-[首页](https://turtlenoir.com/) | [English README](./README.md) | [日本語](./README.ja-JP.md)
+[首页](https://turtlenoir.com/) | [20道经典海龟汤题库指南](https://haiguitang.net/blog/lateral-thinking-puzzles-with-answers) | [English README](./README.md) | [日本語](./README.ja-JP.md)
 
 ## 功能
 
@@ -16,20 +16,35 @@ Turtle Soup（海龟汤）MCP 服务端。
 
 ## 传输方式
 
-- 支持：`stdio`
-- 本包未包含：SSE/HTTP MCP 传输实现
+- **远程 Streamable HTTP（推荐，免安装）**：`https://turtlenoir.com/mcp`
+- **本地 `stdio`（npm 包）**：`npx -y mcp-turtle-noir`
 
 ## 环境要求
 
-- Node.js 18+
+- 远程 Streamable HTTP：任意支持 Streamable HTTP 的 MCP 客户端（Claude Connectors、Cursor 等），无需本地 Node.js
+- 本地 `stdio`：Node.js 18+
 
 ## 安装与运行
+
+### 方式一：远程 Streamable HTTP（免安装直连）
+
+```json
+{
+  "mcpServers": {
+    "turtle-noir": {
+      "url": "https://turtlenoir.com/mcp"
+    }
+  }
+}
+```
+
+### 方式二：本地 `stdio`（`npx`）
 
 ```bash
 npx -y mcp-turtle-noir
 ```
 
-## MCP 客户端配置
+## MCP 客户端配置（本地 `stdio`）
 
 ```json
 {
@@ -174,4 +189,5 @@ MIT，见 `LICENSE`。
 ## 关于与致谢
 
 - 官方网站：[Turtle Noir](https://turtlenoir.com/)
+- 中文题库指南：[20 道经典水平思考谜题（海龟汤）附答案](https://haiguitang.net/blog/lateral-thinking-puzzles-with-answers)
 - 中文站：[出前一汤](https://haiguitang.net/)
